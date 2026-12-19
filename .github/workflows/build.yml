@@ -19,7 +19,6 @@ jobs:
       run:
         shell: cmd
     env:
-      _CL_: /arch:${{ matrix.isa }} /Os
       PROJECT_REPOSITORY: hiyohiyo/CrystalDiskInfo
       PROJECT_VERSION: cabe686f0b09a8d0a777a24b410c0041630010ad
       PROJECT_PATH: source
@@ -45,8 +44,8 @@ jobs:
         uses: emmettlu/setup-msvc@v3
         with:
           version: 143
-          prefer-size: true
-          release: true
+          compile-para: /arch:${{ matrix.isa }} /Os /GF
+          link-para: /DEBUG:NONE
           atlmfc: true
 
       - name: Check out ${{ env.PROJECT_PATH }}
